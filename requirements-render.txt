@@ -1,0 +1,6 @@
+# CPU analysis + OpenGL renderer. FFmpeg and a CJK font are system dependencies.
+-r requirements.txt
+opencv-python==4.11.0.86
+Pillow>=11.2,<14
+matplotlib==3.10.6
+moderngl>=5.12,<6

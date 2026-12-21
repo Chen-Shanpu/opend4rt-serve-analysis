@@ -1,0 +1,45 @@
+{
+  "release_visibility": {
+    "last_definitely_ball_on_palm_frame": 486,
+    "last_definitely_ball_on_palm_pts_s": 12.376544444444445,
+    "last_unique_definitely_on_palm_frame": 484,
+    "last_unique_definitely_on_palm_pts_s": 12.309711111111111,
+    "ambiguous_ball_hand_blur_frames": [
+      487,
+      488
+    ],
+    "ambiguous_pts_s": [
+      12.409655555555556,
+      12.443122222222224
+    ],
+    "out_of_close_crop_frames": [
+      489,
+      490,
+      491,
+      492
+    ],
+    "first_definitely_airborne_frame": 493,
+    "first_definitely_airborne_pts_s": 12.609122222222222,
+    "strict_recording_time_bracket_s": [
+      12.376544444444445,
+      12.609122222222222
+    ],
+    "no_exact_release_timestamp_measured": true
+  },
+  "image_apex": {
+    "clean_frame_min_v": 499,
+    "min_v_recording_pts_s": 12.808677777777778,
+    "identical_repeat_pts_s": 12.841600000000001,
+    "spatial_parabola_u_origin": 715,
+    "coefficients_abc": [
+      0.049635987137884516,
+      -0.06447446587634825,
+      284.50475414896545
+    ],
+    "uv": [
+      715.6494729891967,
+      284.4838169369257
+    ],
+    "rms_v_px": 0.2731257379983235
+  }
+}

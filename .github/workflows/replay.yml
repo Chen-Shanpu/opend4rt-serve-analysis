@@ -1,0 +1,30 @@
+name: Serve analysis
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install numerical dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Compile Python sources
+        run: python -m compileall -q workflow.py examples pipelines tests tools
+      - name: Replay both serves
+        run: python examples/replay.py
+      - name: Test geometry, validation splits and reference results
+        run: python -m unittest discover -s tests -v
