@@ -1,0 +1,225 @@
+{
+  "scope": "成都混合团体世界杯 2026，原视频从零计帧。所有路径相对于工作区。严选同机位条件下未新增。",
+  "accepted": [],
+  "cross_camera": [
+    {
+      "match": "男单 王楚钦 vs 费利克斯·勒布伦，团体 7–1，局分 2–0，第三局 4–4，勒布伦发球后 5–4。",
+      "ordinary": {
+        "video": "work/ttr/r6_chengdu/603386133.mp4",
+        "source": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301royt.html",
+        "note": "F090 尚贴掌，F091 已可见手球间隙。F092 仍为特写，F093 切到底线时球已上升。F093/170 比分 4–4，F390 比分 5–4。"
+      },
+      "metadata": "work/ttr/r6_chengdu/603386133.json",
+      "release_closeup_frames": [
+        90,
+        91
+      ],
+      "first_endline_frame": 93,
+      "endline_apex_frames": [
+        99,
+        101
+      ],
+      "repeated_exposures": [
+        [
+          87,
+          88
+        ],
+        [
+          94,
+          95
+        ],
+        [
+          99,
+          100
+        ],
+        [
+          106,
+          107
+        ],
+        [
+          111,
+          112
+        ]
+      ],
+      "uv_file": "work/ttr/r6_chengdu/cross_camera_uv.json",
+      "reference_clip": "work/ttr/find_cn/603267731.mp4",
+      "reference_frame": 1255,
+      "limitation": "仅供跨镜头压力测试。不得把近景球心当作底线机位观测。"
+    }
+  ],
+  "excluded": [
+    {
+      "video": "work/ttr/find_cn/603096560.mp4",
+      "source": "https://k.sina.com.cn/article_7879924061_m1d5ae195d03301qty2.html",
+      "note": "关文皓第二局 5–2，开头已进入回合，缺抛球。F1395 有官方图卡。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/603038276.mp4",
+      "source": "https://k.sina.com.cn/article_7879923907_m1d5ae18c303301p0ky.html",
+      "note": "同场第二局集锦，F171 已为 6–2，缺 5–2。"
+    },
+    {
+      "video": "work/ttr/find_cn/603354018.mp4",
+      "source": "https://k.sina.com.cn/article_7879923907_m1d5ae18c303301p3wf.html",
+      "note": "勒布伦第三局 4–4，F027 脸部特写，F028 切底线已近顶点，叠字遮住手。"
+    },
+    {
+      "video": "work/ttr/find_cn/603277334.mp4",
+      "source": "https://k.sina.com.cn/article_7879923907_m1d5ae18c303301p396.html",
+      "note": "勒布伦，缺抛球开头。"
+    },
+    {
+      "video": "work/ttr/find_cn/603256314.mp4",
+      "source": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301rno2.html",
+      "note": "勒布伦，开头已变为 5–4。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/603353406.mp4",
+      "source": "https://k.sina.com.cn/article_2041593835_m79b03feb03301dfmh.html",
+      "note": "解说混剪与训练片段，没有可匹配的完整勒布伦抛球。"
+    },
+    {
+      "video": "work/ttr/find_cn/602886222.mp4",
+      "source": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301rjmc.html",
+      "note": "中国对巴西第二局 8–6，F160 起林诗栋红衣在远端发球，缺同球角度图卡。"
+    },
+    {
+      "video": "work/ttr/more_cn/602886435.mp4",
+      "source": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301rjmg.html",
+      "note": "中国对巴西开头是巴西队发球。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/602948522.mp4",
+      "source": "https://k.sina.com.cn/article_7811056751_m1d193446f03301z8n1.html",
+      "note": "官方回放为遮挡判定，未给出回抛角。"
+    },
+    {
+      "video": "work/ttr/more_cn/603083233.mp4",
+      "source": "https://k.sina.com.cn/article_7811209346_m1d195988203301jv2g.html",
+      "note": "林诗栋紫衣，官方回放为侧面，全景视频缺失。与对巴西红衣发球不属同球。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/603713815.mp4",
+      "source": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301rrux.html",
+      "note": "中日决赛混双，7–5，离手和顶点在特写中，随后切底线。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/603708041.mp4",
+      "source": "https://k.sina.com.cn/article_7785365047_m1d00b3e3703301qx20.html",
+      "note": "中日决赛混双，开头已是判罚后。"
+    },
+    {
+      "video": "work/ttr/r6_chengdu/603705693.mp4",
+      "source": "https://k.sina.com.cn/article_7857263915_m1d454552b033018k73.html",
+      "note": "中日决赛混双，开头已是判罚后。"
+    }
+  ],
+  "official_replays_access": [
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS法国",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/12/02/VIDEYAXbr39bXE1QYB2ei5BL261202.shtml",
+      "duration": "4572.68"
+    },
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS法国 集锦",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/12/02/VIDEBl0jztM3g9rPIbnUXf5I261202.shtml",
+      "duration": "90.16"
+    },
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS中国香港",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/11/30/VIDEsyFs3BY4dhlak9Unaxad261130.shtml",
+      "duration": "4231.08"
+    },
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS中国香港 集锦",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/11/30/VIDEPTZRSz0EUAUkGrQI1DYp261130.shtml",
+      "duration": "136.48"
+    },
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS巴西",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/11/29/VIDELYQb4RYzJa7ztKyUNfKR261129.shtml",
+      "duration": "3874.52"
+    },
+    {
+      "play": "0",
+      "tip_num": "PT4",
+      "tip_msg": "您所在的地区，暂不支持播放该视频",
+      "is_invalid_copyright": "1",
+      "is_protected": "1",
+      "is_preview": "0",
+      "title": "[乒乓球]国际乒联混合团体世界杯第一阶段：中国VS巴西 集锦",
+      "play_channel": "CCTV-5高清",
+      "site": "https://sports.cctv.com/2026/11/29/VIDE7Sqe8ROmnGpK89vm2EaB261129.shtml",
+      "duration": "80.76"
+    }
+  ],
+  "other_sources": [
+    {
+      "url": "https://weibo.com/2/detail/5374022267440351",
+      "note": "中国对中国香港，网页仅确认回看封面。",
+      "preview": "work/ttr/r6_chengdu/5374022267440351.jpg"
+    },
+    {
+      "url": "https://weibo.com/2/detail/5371760150319669",
+      "note": "王楚钦对勒布伦，网页仅确认回看封面。",
+      "preview": "work/ttr/r6_chengdu/5371760150319669.jpg"
+    },
+    {
+      "url": "https://weibo.com/2/detail/5374390351170391",
+      "note": "中国对巴西，网页仅确认回看封面。",
+      "preview": "work/ttr/r6_chengdu/5374390351170391.jpg"
+    },
+    {
+      "url": "https://weibo.com/2/detail/5371020307337913",
+      "note": "关文皓，官方图卡及回放缩略图。",
+      "preview": "work/ttr/r6_chengdu/5371020307337913.jpg"
+    },
+    {
+      "url": "https://weibo.com/2/detail/5371776650971387",
+      "note": "勒布伦，官方图卡及回放缩略图。",
+      "preview": "work/ttr/r6_chengdu/5371776650971387.jpg"
+    },
+    {
+      "url": "https://weibo.com/2/detail/5372052572735761",
+      "note": "吴佳木娃，官方图卡及回放缩略图，未核验同机位完整过程。",
+      "preview": "work/ttr/r6_chengdu/5372052572735761.jpg"
+    }
+  ],
+  "identification_note": "香港混双第三局 5–2 的媒体文字记录与 603083233 图卡相符，未找到该次抛球的完整底线录像。",
+  "identification_source": "https://timeline.sohu.com/news/yThUtLLJfH"
+}

@@ -1,0 +1,9 @@
+\newcommand{\widepage}[1]{\twocolumn[{\noindent\begin{minipage}{\textwidth}#1\par\vspace{8pt}\end{minipage}\par}]}
+\newcommand{\smalltable}[3]{\par\noindent\begin{minipage}{\linewidth}
+  \captionof{table}{#2}\label{tab:#1}\vspace{3pt}\centering\small\setlength{\tabcolsep}{2.5pt}
+  \renewcommand{\arraystretch}{1.16}#3\end{minipage}\par}
+\newcommand{\fulltab}[1]{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#1@{}}}
+\newcommand{\panel}[2]{\par\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=\linewidth]{figures/#1.pdf}\par\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par}
+\newcommand{\gap}{\vspace{5pt}}
+\newcommand{\newcol}{\par\newpage}

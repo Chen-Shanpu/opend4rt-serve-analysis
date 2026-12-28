@@ -1,0 +1,68 @@
+% Chinese typography for the ICCV 2025 proceedings template
+\usepackage[pagenumbers]{iccv}
+\usepackage[UTF8,scheme=plain,fontset=none,heading=false]{ctex}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi]
+  \setCJKsansfont{Microsoft YaHei}[BoldFont=Microsoft YaHei Bold]
+  \setCJKmonofont{FangSong}
+}{
+  \setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]
+  \setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+  \setCJKmonofont{FandolFang-Regular.otf}
+}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+% Match the Times text face with STIX math and optically sized subscripts.
+\usepackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmathfont{STIXTwoMath-Regular.otf}[Path=fonts/,Scale=1.035]
+\DeclareMathOperator{\med}{med}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\usepackage{array,colortbl}
+\definecolor{linkblue}{HTML}{285986}
+\definecolor{greenink}{HTML}{076D70}
+\definecolor{vermilion}{HTML}{B34A30}
+\definecolor{highlight}{HTML}{E9F4F2}
+\usepackage[unicode,breaklinks,colorlinks,allcolors=linkblue]{hyperref}
+\def\confName{ICCV}
+\def\confYear{2025}
+\def\paperID{Anonymous}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=4pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-9pt plus -1pt minus -2pt}{5pt}{\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-7pt plus -1pt minus -1pt}{4pt}{\normalfont\fontsize{11}{13}\selectfont\bfseries}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\hspace{.55em}}
+\makeatother
+\renewenvironment{abstract}{\centerline{\large\bfseries 摘\hspace{.6em}要}\vspace{6pt}\noindent\ignorespaces}{\par\vspace{3pt}}
+\newcommand{\term}[1]{\par\noindent\textbf{#1}\hspace{.65em}\ignorespaces}
+\newcommand{\hi}[1]{\textcolor{greenink}{\textbf{#1}}}
+\newcommand{\fig}[1]{图~\ref{#1}}
+\newcommand{\tab}[1]{表~\ref{#1}}
+\newcommand{\Eq}[1]{式~\eqref{#1}}
+\newcommand{\bft}[1]{\textbf{#1}}
+\newcommand{\banner}[2]{\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/#1}\par\captionof{figure}{#2}\label{fig:#1}\end{minipage}\par}
+\setlength{\parindent}{1pc}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\bibsep}{2pt plus 1pt}
+\setlength{\emergencystretch}{.85em}
+\hfuzz=.2pt \vfuzz=.2pt
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{4pt}%
+  \setlength{\belowdisplayshortskip}{5pt}%
+  \setlength{\jot}{3pt}%
+}
+\linespread{1.09}
+\raggedbottom

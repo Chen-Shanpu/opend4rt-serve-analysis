@@ -3,3 +3,9 @@
 *.json text
 *.md text
 *.yml text
+*.npz binary
+*.pdf binary
+*.otf binary
+# The original frozen model records byte-level hashes of these two CRLF files.
+research/TTR_endline_v5/frozen.json -text
+research/TTR_endline_v5/toss.py -text

@@ -1,0 +1,485 @@
+{
+  "I11": {
+    "release_step": -1.7919967024901826,
+    "max_ray_error_px": 3.1065352999663685e-06,
+    "points": 218,
+    "frames": [
+      {
+        "frame": 19,
+        "step": -4.0,
+        "player": 1,
+        "n": 20,
+        "palm_dist_px": 3.0,
+        "delta_y_before_m": 0.12913338592464774,
+        "delta_y_after_m": -0.01661964008395822
+      },
+      {
+        "frame": 20,
+        "step": -3.5,
+        "player": 1,
+        "n": 21,
+        "palm_dist_px": 1.118033988749895,
+        "delta_y_before_m": 0.12506799152309744,
+        "delta_y_after_m": -0.016855316849400115
+      },
+      {
+        "frame": 21,
+        "step": -3.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 2.23606797749979,
+        "delta_y_before_m": 0.15545932701046317,
+        "delta_y_after_m": -0.009972410889317107
+      },
+      {
+        "frame": 22,
+        "step": -2.0,
+        "player": 1,
+        "n": 24,
+        "palm_dist_px": 2.0,
+        "delta_y_before_m": 0.16659752777035086,
+        "delta_y_after_m": -0.0001188094336286305
+      },
+      {
+        "frame": 23,
+        "step": -1.0,
+        "player": 1,
+        "n": 20,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.17379514625484793,
+        "delta_y_after_m": -0.004186230393101287
+      },
+      {
+        "frame": 24,
+        "step": -1.0,
+        "player": 1,
+        "n": 20,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.17300526550228446,
+        "delta_y_after_m": -0.004048782082249236
+      },
+      {
+        "frame": 25,
+        "step": 0.0,
+        "player": 1,
+        "n": 21,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.1761625235360369,
+        "delta_y_after_m": -0.010019736977268767
+      },
+      {
+        "frame": 26,
+        "step": 2.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.1723243420403704,
+        "delta_y_after_m": -0.03217943260257394
+      },
+      {
+        "frame": 27,
+        "step": 2.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.1668258135598406,
+        "delta_y_after_m": -0.029069977493931365
+      },
+      {
+        "frame": 28,
+        "step": 2.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.16588203361446707,
+        "delta_y_after_m": -0.0321732337195173
+      },
+      {
+        "frame": 29,
+        "step": 3.0,
+        "player": 1,
+        "n": 20,
+        "palm_dist_px": 0.0,
+        "delta_y_before_m": 0.17226104190761893,
+        "delta_y_after_m": -0.04075916359012277
+      }
+    ]
+  },
+  "I13": {
+    "release_step": -0.0040270621782899085,
+    "max_ray_error_px": 2.424270717952555e-06,
+    "points": 182,
+    "frames": [
+      {
+        "frame": 78,
+        "step": -4.0,
+        "player": 2,
+        "n": 18,
+        "palm_dist_px": 0.0,
+        "delta_y_before_m": 0.4700399648714926,
+        "delta_y_after_m": 0.15758144970425625
+      },
+      {
+        "frame": 79,
+        "step": -3.5,
+        "player": 2,
+        "n": 17,
+        "palm_dist_px": 1.118033988749895,
+        "delta_y_before_m": 0.5378093730975058,
+        "delta_y_after_m": 0.13229858990201016
+      },
+      {
+        "frame": 80,
+        "step": -3.0,
+        "player": 2,
+        "n": 20,
+        "palm_dist_px": 1.4142135623730951,
+        "delta_y_before_m": 0.44159400578030605,
+        "delta_y_after_m": 0.12757790203579922
+      },
+      {
+        "frame": 81,
+        "step": -3.0,
+        "player": 2,
+        "n": 20,
+        "palm_dist_px": 1.4142135623730951,
+        "delta_y_before_m": 0.4425321828890707,
+        "delta_y_after_m": 0.12959873791226406
+      },
+      {
+        "frame": 82,
+        "step": -1.0,
+        "player": 2,
+        "n": 23,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.4269720327425863,
+        "delta_y_after_m": 0.020410658078279686
+      },
+      {
+        "frame": 83,
+        "step": 0.0,
+        "player": 2,
+        "n": 20,
+        "palm_dist_px": 1.4142135623730951,
+        "delta_y_before_m": 0.4908032428789999,
+        "delta_y_after_m": 3.5877713222554064e-07
+      },
+      {
+        "frame": 84,
+        "step": 0.0,
+        "player": 2,
+        "n": 20,
+        "palm_dist_px": 1.4142135623730951,
+        "delta_y_before_m": 0.49434948082455654,
+        "delta_y_after_m": 3.5877713222554064e-07
+      },
+      {
+        "frame": 85,
+        "step": 1.0,
+        "player": 2,
+        "n": 22,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.4094313394595053,
+        "delta_y_after_m": 0.024185897069063378
+      },
+      {
+        "frame": 86,
+        "step": 2.0,
+        "player": 2,
+        "n": 22,
+        "palm_dist_px": 1.0,
+        "delta_y_before_m": 0.48652529831418057,
+        "delta_y_after_m": 0.06854641552456875
+      }
+    ]
+  },
+  "603353676": {
+    "release_step": -2.2541462662789944,
+    "max_ray_error_px": 4.866432663798871e-06,
+    "points": 269,
+    "frames": [
+      {
+        "frame": 23,
+        "step": -4.0,
+        "player": 1,
+        "n": 35,
+        "palm_dist_px": 1.0643366478704002,
+        "delta_y_before_m": 0.21253641940573886,
+        "delta_y_after_m": 0.0391180167339249
+      },
+      {
+        "frame": 24,
+        "step": -3.0,
+        "player": 1,
+        "n": 32,
+        "palm_dist_px": 2.7457353295610996,
+        "delta_y_before_m": 0.24763449527243808,
+        "delta_y_after_m": 0.00717696048239902
+      },
+      {
+        "frame": 25,
+        "step": -2.0,
+        "player": 1,
+        "n": 35,
+        "palm_dist_px": 2.93816481838579,
+        "delta_y_before_m": 1.5235286603115006,
+        "delta_y_after_m": 0.0009213338039322228
+      },
+      {
+        "frame": 26,
+        "step": -2.0,
+        "player": 1,
+        "n": 35,
+        "palm_dist_px": 2.93816481838579,
+        "delta_y_before_m": 1.5235286603115006,
+        "delta_y_after_m": 0.0009547124050064415
+      },
+      {
+        "frame": 27,
+        "step": -1.0,
+        "player": 1,
+        "n": 32,
+        "palm_dist_px": 2.4125323832023478,
+        "delta_y_before_m": 0.2750419030330582,
+        "delta_y_after_m": 0.02098938323477939
+      },
+      {
+        "frame": 28,
+        "step": 0.0,
+        "player": 1,
+        "n": 27,
+        "palm_dist_px": 1.8221724671391564,
+        "delta_y_before_m": 1.5235286603115006,
+        "delta_y_after_m": 0.0712678084514542
+      },
+      {
+        "frame": 29,
+        "step": 1.0,
+        "player": 1,
+        "n": 23,
+        "palm_dist_px": 1.5637495003996005,
+        "delta_y_before_m": 1.5235286603115006,
+        "delta_y_after_m": 0.13274439670066074
+      },
+      {
+        "frame": 30,
+        "step": 1.0,
+        "player": 1,
+        "n": 23,
+        "palm_dist_px": 1.5637495003996005,
+        "delta_y_before_m": 1.5235286603115006,
+        "delta_y_after_m": 0.13670047618369296
+      },
+      {
+        "frame": 31,
+        "step": 2.0,
+        "player": 1,
+        "n": 27,
+        "palm_dist_px": 1.8895270572288718,
+        "delta_y_before_m": 0.23409875728110507,
+        "delta_y_after_m": 0.19776936866263584
+      }
+    ]
+  },
+  "603250915": {
+    "release_step": -0.5302241134898811,
+    "max_ray_error_px": 7.257304180196942e-06,
+    "points": 222,
+    "frames": [
+      {
+        "frame": 16,
+        "step": -4.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 2.069118169655856,
+        "delta_y_before_m": 0.7983067974687115,
+        "delta_y_after_m": -0.13505199102158394
+      },
+      {
+        "frame": 17,
+        "step": -3.0,
+        "player": 1,
+        "n": 48,
+        "palm_dist_px": 2.1286732957408003,
+        "delta_y_before_m": -0.9525823846220478,
+        "delta_y_after_m": -0.08959951547379341
+      },
+      {
+        "frame": 18,
+        "step": -2.0,
+        "player": 1,
+        "n": 46,
+        "palm_dist_px": 3.005203820042827,
+        "delta_y_before_m": -0.9503207459806904,
+        "delta_y_after_m": -0.03865125325913277
+      },
+      {
+        "frame": 19,
+        "step": 0.0,
+        "player": 1,
+        "n": 18,
+        "palm_dist_px": 2.1578345627040085,
+        "delta_y_before_m": -0.9354236379026875,
+        "delta_y_after_m": -0.005555774247597123
+      },
+      {
+        "frame": 20,
+        "step": 1.0,
+        "player": 1,
+        "n": 15,
+        "palm_dist_px": 1.2374368670764582,
+        "delta_y_before_m": 0.058596347296287155,
+        "delta_y_after_m": -0.04150345472092476
+      },
+      {
+        "frame": 21,
+        "step": 1.0,
+        "player": 1,
+        "n": 15,
+        "palm_dist_px": 1.2374368670764582,
+        "delta_y_before_m": 0.06479451509719047,
+        "delta_y_after_m": -0.04150345472092476
+      },
+      {
+        "frame": 22,
+        "step": 3.0,
+        "player": 1,
+        "n": 62,
+        "palm_dist_px": 1.976423537605237,
+        "delta_y_before_m": 0.022570823156882858,
+        "delta_y_after_m": -0.050915981805275345
+      }
+    ]
+  },
+  "602895134": {
+    "release_step": -0.8183388389016234,
+    "max_ray_error_px": 6.377217996533048e-06,
+    "points": 327,
+    "frames": [
+      {
+        "frame": 175,
+        "step": -4.0,
+        "player": 2,
+        "n": 51,
+        "palm_dist_px": 1.845602882529175,
+        "delta_y_before_m": 0.25636229718421544,
+        "delta_y_after_m": -0.020272038333667863
+      },
+      {
+        "frame": 176,
+        "step": -3.0,
+        "player": 2,
+        "n": 46,
+        "palm_dist_px": 2.069118169655856,
+        "delta_y_before_m": 0.19442532265876378,
+        "delta_y_after_m": -0.016663453929676164
+      },
+      {
+        "frame": 177,
+        "step": -2.0,
+        "player": 2,
+        "n": 50,
+        "palm_dist_px": 0.8838834764831844,
+        "delta_y_before_m": 0.15526936257575596,
+        "delta_y_after_m": -0.007921479099048723
+      },
+      {
+        "frame": 178,
+        "step": -1.0,
+        "player": 2,
+        "n": 48,
+        "palm_dist_px": 2.404423007708918,
+        "delta_y_before_m": 0.2705639382669791,
+        "delta_y_after_m": -4.174505974208209e-05
+      },
+      {
+        "frame": 179,
+        "step": 0.0,
+        "player": 2,
+        "n": 46,
+        "palm_dist_px": 2.675116819879087,
+        "delta_y_before_m": 0.22029409611915196,
+        "delta_y_after_m": -0.002044461124195207
+      },
+      {
+        "frame": 180,
+        "step": 1.0,
+        "player": 2,
+        "n": 46,
+        "palm_dist_px": 1.286953767623375,
+        "delta_y_before_m": 0.27724311555121983,
+        "delta_y_after_m": -0.0028408983876839766
+      },
+      {
+        "frame": 181,
+        "step": 2.0,
+        "player": 2,
+        "n": 40,
+        "palm_dist_px": 2.675116819879087,
+        "delta_y_before_m": 0.3123142501184806,
+        "delta_y_after_m": -0.002846620433582414
+      }
+    ]
+  },
+  "605123610": {
+    "release_step": -0.16753012202272477,
+    "max_ray_error_px": 6.513456616541933e-06,
+    "points": 305,
+    "frames": [
+      {
+        "frame": 175,
+        "step": -3.0,
+        "player": 4,
+        "n": 57,
+        "palm_dist_px": 2.7443123000125187,
+        "delta_y_before_m": 0.6222348516274707,
+        "delta_y_after_m": 0.1228874032784717
+      },
+      {
+        "frame": 176,
+        "step": -2.0,
+        "player": 4,
+        "n": 55,
+        "palm_dist_px": 2.069118169655856,
+        "delta_y_before_m": 0.5314069097329395,
+        "delta_y_after_m": 0.06877580335629152
+      },
+      {
+        "frame": 177,
+        "step": -1.0,
+        "player": 4,
+        "n": 46,
+        "palm_dist_px": 2.5310570914145734,
+        "delta_y_before_m": 0.5181274717141406,
+        "delta_y_after_m": 0.017622739582182634
+      },
+      {
+        "frame": 178,
+        "step": 0.0,
+        "player": 4,
+        "n": 48,
+        "palm_dist_px": 1.2374368670764582,
+        "delta_y_before_m": 0.5257673566628711,
+        "delta_y_after_m": 0.0006734435845630049
+      },
+      {
+        "frame": 179,
+        "step": 1.0,
+        "player": 4,
+        "n": 49,
+        "palm_dist_px": 1.1319231422671772,
+        "delta_y_before_m": 0.1901716296960132,
+        "delta_y_after_m": 0.028531820087553728
+      },
+      {
+        "frame": 180,
+        "step": 2.0,
+        "player": 4,
+        "n": 50,
+        "palm_dist_px": 1.1319231422671772,
+        "delta_y_before_m": 0.18856814554226564,
+        "delta_y_after_m": 0.08316507986080812
+      }
+    ]
+  }
+}

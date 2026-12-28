@@ -1,0 +1,300 @@
+{
+  "C1": {
+    "source": "work/ttr/find_cn/605123610.mp4",
+    "time": 49.666667,
+    "start": 49.566667,
+    "end": 50.866667,
+    "file": "work/tossfilm/review/C1.png",
+    "rotation": 0,
+    "roi": [
+      65,
+      166,
+      1215,
+      582
+    ],
+    "panel_roi": [
+      75,
+      173,
+      794,
+      573
+    ],
+    "tight_roi": [
+      230,
+      246,
+      636,
+      504
+    ],
+    "trajectory_roi": [
+      334,
+      284,
+      550,
+      465
+    ],
+    "angle_roi": [
+      460,
+      348,
+      553,
+      379
+    ],
+    "start_index": 1487,
+    "end_index": 1526,
+    "index": 1490,
+    "width": 1280,
+    "height": 720,
+    "ttr": 29.62,
+    "server": "林诗栋",
+    "id": "605123610",
+    "url": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301s7o5.html",
+    "source_type": "video",
+    "fps": 30.0
+  },
+  "C2": {
+    "source": "work/ttr/find_cn/603250915.mp4",
+    "time": 24.875,
+    "start": 24.75,
+    "end": 26.041667,
+    "file": "work/tossfilm/review/C2.png",
+    "rotation": 0,
+    "roi": [
+      10,
+      104,
+      1280,
+      566
+    ],
+    "panel_roi": [
+      24,
+      111,
+      816,
+      557
+    ],
+    "tight_roi": [
+      208,
+      202,
+      656,
+      471
+    ],
+    "trajectory_roi": [
+      327,
+      247,
+      559,
+      425
+    ],
+    "angle_roi": [
+      456,
+      303,
+      563,
+      344
+    ],
+    "start_index": 594,
+    "end_index": 625,
+    "index": 597,
+    "width": 1280,
+    "height": 720,
+    "ttr": 27.85,
+    "server": "王曼昱",
+    "id": "603250915",
+    "url": "https://k.sina.com.cn/article_7879923907_m1d5ae18c303301p2v9.html",
+    "source_type": "video",
+    "fps": 24.0
+  },
+  "C3": {
+    "source": "work/ttr/find_cn/602895134.mp4",
+    "time": 50.208333,
+    "start": 49.666667,
+    "end": 50.958333,
+    "file": "work/tossfilm/review/C3.png",
+    "rotation": 0,
+    "roi": [
+      204,
+      166,
+      1352,
+      582
+    ],
+    "panel_roi": [
+      222,
+      185,
+      921,
+      564
+    ],
+    "tight_roi": [
+      389,
+      246,
+      789,
+      497
+    ],
+    "trajectory_roi": [
+      501,
+      300,
+      688,
+      449
+    ],
+    "angle_roi": [
+      603,
+      350,
+      690,
+      379
+    ],
+    "start_index": 1192,
+    "end_index": 1223,
+    "index": 1205,
+    "width": 1556,
+    "height": 720,
+    "ttr": 25.22,
+    "server": "张本美和",
+    "id": "602895134",
+    "url": "https://k.sina.com.cn/article_7857263915_m1d454552b033018hbf.html",
+    "source_type": "video",
+    "fps": 24.0
+  },
+  "C4": {
+    "source": "work/ttr/find_cn/603353676.mp4",
+    "time": 22.166667,
+    "start": 22.066667,
+    "end": 23.366667,
+    "file": "work/tossfilm/review/C4.png",
+    "rotation": 0,
+    "roi": [
+      0,
+      409,
+      592,
+      661
+    ],
+    "panel_roi": [
+      1,
+      416,
+      387,
+      653
+    ],
+    "tight_roi": [
+      56,
+      460,
+      312,
+      610
+    ],
+    "trajectory_roi": [
+      117,
+      488,
+      247,
+      583
+    ],
+    "angle_roi": [
+      194,
+      518,
+      250,
+      539
+    ],
+    "start_index": 662,
+    "end_index": 701,
+    "index": 665,
+    "width": 592,
+    "height": 1052,
+    "ttr": 30.28,
+    "server": "孙颖莎",
+    "id": "603353676",
+    "url": "https://k.sina.com.cn/article_7879923909_m1d5ae18c503301role.html",
+    "source_type": "video",
+    "fps": 30.0
+  },
+  "M1": {
+    "source": "work/ttr/find_intl/A11g/%03d.png",
+    "time": 57.855,
+    "start": 57.355,
+    "end": 58.255,
+    "file": "work/tossfilm/review/M1.png",
+    "rotation": 0,
+    "roi": [
+      24,
+      87,
+      364,
+      278
+    ],
+    "panel_roi": [
+      24,
+      87,
+      364,
+      278
+    ],
+    "tight_roi": [
+      154,
+      109,
+      332,
+      244
+    ],
+    "trajectory_roi": [
+      208,
+      135,
+      291,
+      184
+    ],
+    "angle_roi": [
+      242,
+      154,
+      291,
+      168
+    ],
+    "start_index": 7,
+    "end_index": 34,
+    "index": 22,
+    "width": 640,
+    "height": 360,
+    "ttr": 31.25,
+    "server": "林诗栋",
+    "id": "I11",
+    "url": "https://www.bilibili.com/zh-Hans/video/BV1MujezAE5d/",
+    "source_type": "png_sequence",
+    "fps": 30,
+    "times_file": "work/ttr/find_intl/A11g/times.json",
+    "source_frame": "work/ttr/find_intl/A11g/022.png"
+  },
+  "M2": {
+    "source": "work/ttr/find_intl/A11l/%03d.png",
+    "time": 167.122,
+    "start": 167.122,
+    "end": 167.289,
+    "file": "work/tossfilm/review/M2.png",
+    "rotation": 0,
+    "roi": [
+      24,
+      87,
+      364,
+      278
+    ],
+    "panel_roi": [
+      24,
+      87,
+      364,
+      278
+    ],
+    "tight_roi": [
+      154,
+      106,
+      332,
+      241
+    ],
+    "trajectory_roi": [
+      210,
+      124,
+      291,
+      171
+    ],
+    "angle_roi": [
+      244,
+      143,
+      293,
+      156
+    ],
+    "start_index": 0,
+    "end_index": 5,
+    "index": 0,
+    "width": 640,
+    "height": 360,
+    "ttr": 34.53,
+    "server": "林诗栋",
+    "id": "I13",
+    "url": "https://www.bilibili.com/zh-Hans/video/BV1MujezAE5d/",
+    "source_type": "png_sequence",
+    "fps": 30,
+    "times_file": "work/ttr/find_intl/A11l/times.json",
+    "source_frame": "work/ttr/find_intl/A11l/000.png"
+  }
+}

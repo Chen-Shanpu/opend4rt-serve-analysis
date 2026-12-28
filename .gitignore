@@ -56,3 +56,15 @@ pipelines/dual/**/*.json
 !pipelines/dual/measurements/**/*.json
 !pipelines/dual/measurements/**/*.csv
 pipelines/dual/replay*.html
+/research/Serve3D/paper/main.aux
+/research/Serve3D/paper/main.bbl
+/research/Serve3D/paper/main.blg
+/research/Serve3D/paper/main.out
+/research/Serve3D/paper/main.pdf
+/research/Serve3D/qa/
+/research/demo/media/
+/research/demo/source/
+/research/demo/mix.m4a
+/research/TTR_endline_v5/**/inputs/
+/predictions.json
+/C3.json

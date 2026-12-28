@@ -1,0 +1,23 @@
+{
+  "method": "quality_steps",
+  "fit_ids": [
+    "605123610",
+    "603250915",
+    "602895134",
+    "603353676",
+    "I11",
+    "I13"
+  ],
+  "params": {
+    "bracket_midpoint": 0.5,
+    "cloud_transverse": -0.13743962442060356
+  },
+  "solver": {
+    "timing.py": "74eb280cefa1d806051503a14dee633636c2abd3bfb3cf9a92d19839ee172094",
+    "flight4.py": "c43ae3dbc5e4af38394af30f2b5223cbf9fd0fc8edb45f7d54f3d53d31270f9b",
+    "align4.py": "a7a4889364563194959e009cf79753884801aa884da4ef0fd0efe77818598e70",
+    "toss.py": "bf601639b38b4f6cca1a158a3853cd1146c2b9a697fed5e5bd8031a823d9adf4",
+    "hand4.py": "f7e94f3f91a0f584aabe47d7987cde849f26e01b21fd1045952913521996c277"
+  },
+  "usage": "New matches only. Do not score the six development examples with this file."
+}

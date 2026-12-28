@@ -1,0 +1,37 @@
+\widepage{\banner{pipeline}{\textbf{\alg{} 的三维测角流程（C3）。}冻结的 OpenD4RT 从 32 帧视频查询场景深度与球、手运动。右下矩阵为解码后的跨帧注意力权重，F184 球心深度有 $72.6\%$ 来自其他曝光。右上以伪彩色展示三维坐标和深度；F178 至 F181 球与掌缘的正交面竖直间距从 $30.8$ 增至 $223.5$ mm。固定名义离手时刻将纵深初速提高 $0.20$ m/s 后重拟合，弦角由 $24.31^\circ$ 越界至 $30.15^\circ$，原机位投影间距均方根仅 $0.026$ px。}}
+
+\section{相关工作}
+\term{动态场景点查询}
+TAPIR 与 CoTracker 借时间细化与多点联合推理建立图像对应~\cite{doersch2023tapir,karaev2024cotracker}。DUSt3R、VGGT 从图像集合恢复场景几何~\cite{wang2024dust3r,wang2025vggt}，DELTA 拓展至长时三维运动~\cite{ngo2025delta}。D4RT 支持在参考相机下查询任意时刻的空间点~\cite{zhang2026d4rt}。\alg{} 在同一共享特征中协同查询球台、掌缘与球面。
+
+\par\vspace{8pt}
+\term{单目球类运动重建}
+TTNet 联合检测球体与比赛事件~\cite{voeikov2020ttnet}，物理仿真与轨迹先验亦用于单目球路恢复~\cite{kyriazis2011binding,ponglertnapakorn2025ball}。TT3D 以落台点定位三维位置~\cite{gossard2025tt3d}，Kienzle 等借助合成数据估计旋转与三维运动~\cite{kienzle2025spin}，TT4D 从未分段视频重建比赛~\cite{rahmanian2026tt4d}。但发球上升段无落台事件；即便完整恢复空中轨迹，离手起点与纵深速度的歧义仍会令判罚悬而未决。
+
+\par\vspace{8pt}
+\term{可辨识性与观测设计}
+剖面方法固定单一参数并重估其余变量，刻画等价解释~\cite{raue2009profile}；最优实验设计筛选最具判别力的观测~\cite{myung2009optimal}。\mbox{ActiveMoCap} 按姿态不确定性规划视点~\cite{kiciroglu2020active}。本文将观测选择拓展至异构物理量：起点分歧需测接触时间，空间分歧方可通过改变视角消解。
+
+\par\vspace{12pt}
+\term{任务定义}
+以离手点至最高点的三维位移与竖直向上夹角定义回抛角。每球同时输出点估计及指定容差下的可证角度范围与跨侧弹道。
+
+\newcol
+\section{方法}
+\subsection{基于四维查询的公制球心}
+以台面中心为原点，$X$ 沿台宽，$Y$ 指向远端，$Z$ 竖直向上。冻结的 OpenD4RT~\cite{opend4rtcode,opend4rtweights} 将 32 帧编码为共享特征；源位置、源时刻、目标时刻、参考相机及 $9\times9$ RGB 图块构成查询，经八层交叉注意力更新。各头计算
+\begin{equation}
+\operatorname{softmax}(QK_m^\top/\sqrt{d})V_m ,
+\end{equation}
+$K_m,V_m$ 取自视频特征，$d$ 为头维度。解码的三维位置、像坐标、可见性与置信度用于配准与加权（\fig{fig:pipeline}）。
+
+\term{台面尺度校准}
+设 $\vct x_c=R\vct x_w+\vct T$。用 112 个台面锚点的已知坐标 $(X_j,Y_j)$ 对查询三维位置作稳健回归：
+\begin{equation}
+\med_i\widehat{\vct x}_{ji}\simeq
+  \vct a_x X_j+\vct a_y Y_j+\vct a_0 .
+\end{equation}
+逐帧减去两方向线性项，剩余深度中位数记为 $b_i$。取台宽增益 $s_x=\norm{\vct a_x}$，光轴深度还原为 $T_z+(\widehat z-b_i)/s_x$。台面二次残差场仅修正静止台面，动态点保留独立深度。
+
+\term{九点跨帧球体汇聚}
+以原画球心及 $0.52$ 倍投影半径处的八个等角表面点为查询源，跨全部 32 帧发起检索。依据目标像素距离、三维方向偏差、可见性与置信度综合加权，并剔除双向偏移超出“球径加一像素”的离群候选。从加权中位数出发，经四轮稳健重加权收敛至表面深度，结合 20 mm 标准球半径补偿可见半球偏移，最终沿原画视线恢复公制球心 $\vct m_i$。

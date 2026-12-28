@@ -1,0 +1,170 @@
+{
+  "C1": {
+    "file": "C1.mp4",
+    "case_id": "605123610",
+    "size": [
+      1260,
+      900
+    ],
+    "fps": 30,
+    "frames": 120,
+    "launch_frame": 8,
+    "apex_frame": 65,
+    "settled_frame": 96,
+    "settled_release_px": [
+      329.00000000000006,
+      334.0
+    ],
+    "settled_apex_px": [
+      430.946001147106,
+      159.54968895449855
+    ],
+    "cloud_angle_deg": 30.30133925202563,
+    "screen_angle_deg": 30.301339252025638,
+    "source_exposure": 178,
+    "source_exposure_step": 0,
+    "contact_layer": "native hand pixels + archived viewing prior",
+    "launch_s": 0.25,
+    "apex_s": 2.15,
+    "settled_s": 3.2
+  },
+  "C2": {
+    "file": "C2.mp4",
+    "case_id": "603250915",
+    "size": [
+      1260,
+      900
+    ],
+    "fps": 30,
+    "frames": 120,
+    "launch_frame": 8,
+    "apex_frame": 65,
+    "settled_frame": 96,
+    "settled_release_px": [
+      905.0,
+      349.0
+    ],
+    "settled_apex_px": [
+      834.3692902256726,
+      212.29031900059422
+    ],
+    "cloud_angle_deg": 27.323022808767128,
+    "screen_angle_deg": 27.323022808767114,
+    "source_exposure": 19,
+    "source_exposure_step": 0,
+    "contact_layer": "native hand pixels + archived viewing prior",
+    "launch_s": 0.25,
+    "apex_s": 2.15,
+    "settled_s": 3.2
+  },
+  "C3": {
+    "file": "C3.mp4",
+    "case_id": "602895134",
+    "size": [
+      1260,
+      900
+    ],
+    "fps": 30,
+    "frames": 120,
+    "launch_frame": 8,
+    "apex_frame": 65,
+    "settled_frame": 96,
+    "settled_release_px": [
+      338.0,
+      418.0
+    ],
+    "settled_apex_px": [
+      466.3847924374452,
+      133.76277069893973
+    ],
+    "cloud_angle_deg": 24.30782947583965,
+    "screen_angle_deg": 24.307829475839657,
+    "source_exposure": 178,
+    "source_exposure_step": -1,
+    "contact_layer": "native hand pixels + archived viewing prior",
+    "launch_s": 0.25,
+    "apex_s": 2.15,
+    "settled_s": 3.2
+  },
+  "C4": {
+    "file": "C4.mp4",
+    "case_id": "603353676",
+    "size": [
+      1260,
+      900
+    ],
+    "fps": 30,
+    "frames": 120,
+    "launch_frame": 8,
+    "apex_frame": 65,
+    "settled_frame": 96,
+    "settled_release_px": [
+      906.0,
+      452.0
+    ],
+    "settled_apex_px": [
+      741.0688533869373,
+      180.31599733630554
+    ],
+    "cloud_angle_deg": 31.260672134418197,
+    "screen_angle_deg": 31.260672134418193,
+    "source_exposure": 25,
+    "source_exposure_step": -2,
+    "contact_layer": "native hand pixels + archived viewing prior",
+    "launch_s": 0.25,
+    "apex_s": 2.15,
+    "settled_s": 3.2
+  },
+  "M1": {
+    "file": "hero.mp4",
+    "case_id": "I11",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "frames": 390,
+    "launch_frame": 60,
+    "apex_frame": 165,
+    "settled_frame": 319,
+    "settled_release_px": [
+      1094.37696782,
+      646.80945726
+    ],
+    "settled_apex_px": [
+      859.44670644,
+      258.79389257
+    ],
+    "cloud_angle_deg": 31.19348299269471,
+    "screen_angle_deg": 31.19348566783019
+  },
+  "M2": {
+    "file": "M2.mp4",
+    "case_id": "I13",
+    "size": [
+      1260,
+      900
+    ],
+    "fps": 30,
+    "frames": 120,
+    "launch_frame": 8,
+    "apex_frame": 65,
+    "settled_frame": 96,
+    "settled_release_px": [
+      286.0,
+      329.0
+    ],
+    "settled_apex_px": [
+      452.25346594039763,
+      84.5821546609522
+    ],
+    "cloud_angle_deg": 34.22360898553356,
+    "screen_angle_deg": 34.22360898553356,
+    "source_exposure": 83,
+    "source_exposure_step": 0,
+    "contact_layer": "native hand pixels + archived viewing prior",
+    "launch_s": 0.25,
+    "apex_s": 2.15,
+    "settled_s": 3.2
+  }
+}

@@ -2,6 +2,25 @@
 
 [![CPU replay](https://github.com/Chen-Shanpu/opend4rt-serve-analysis/actions/workflows/replay.yml/badge.svg)](https://github.com/Chen-Shanpu/opend4rt-serve-analysis/actions/workflows/replay.yml)
 
+## TossScope · 单目发球测角
+
+[下载 Demo 视频（1080p，82.5 秒）](https://github.com/Chen-Shanpu/opend4rt-serve-analysis/releases/download/tossscope-v1.0/TossScope_Demo_White.mp4) · [阅读论文](research/Serve3D/TossScope.pdf) · [论文源码](research/Serve3D/paper) · [逐球结果](research/demo/measurements.csv) · [复现实验](research/Serve3D/README.md)
+
+TossScope 以球台为尺度参照，汇聚 OpenD4RT 对球体的跨帧三维查询，在重力与空气阻力约束下拟合球路。我们沿弹道移动起算点，并改变纵深初速，检验原机位上相近的投影能否对应不同的回抛角。
+
+5 场比赛的 6 次固定机位发球按比赛分组留出。与 TTR 回放相比，平均绝对误差为 **0.577°**，最大为 **0.981°**，其中 5 球与 TTR 落在 30° 阈值的同一侧。开发时已知这六次回放的读数，同场两球始终一起留出。[逐折记录](research/TTR_endline_v5/validation.json) 包含每次训练与验证的划分。
+
+```bash
+python -m pip install -r requirements.txt
+python -B research/replay.py
+python -B research/Serve3D/analysis/infer.py --all --out predictions.json
+python -B research/Serve3D/verify.py
+```
+
+第一条复算命令从三维端点计算六球角度。第二条用数值查询重新拟合九组配置。最后一条核对论文的统计表和配对实验。另有[白底视频的渲染代码](research/demo/)和[早期 14 点轨迹复算](examples/serve14/)。
+
+## 早期双机位与单机位案例
+
 球从手掌离开到最高点，整体偏离竖直方向多少度？这里用两次实拍发球分别展示双机位和单机位的求解过程。
 
 仓库提供两套分析与视频制作流程。只有 CPU 时，可以直接用保留的球心、掌缘、相机标定和模型采样值复算。准备好对应原片、CUDA 环境和 OpenD4RT 权重后，可以从抽帧开始重建场景，导出视频。
@@ -75,4 +94,4 @@ python workflow.py dual --repo vendor/Open-d4rt --device cuda:0
 - [单机位工作流](pipelines/single/README.md) 含原速回放、[相机标定](pipelines/single/calib/README.md)、掌缘跟踪、敏感性分析和视频导出。
 - [自动检查](.github/workflows/replay.yml) 编译 Python 源码，在 CPU 上重算两个案例，测试几何计算、留出帧、裁剪选择和执行顺序。GPU 推理与完整视频编码由本地流程执行。
 
-本项目使用第三方实现 Open-d4rt。原视频、原片截图、模型权重、上游源码、推理缓存和成片均不随仓库分发。
+本项目使用第三方实现 Open-d4rt。原始转播、输入片段、独立截图、模型权重和上游源码不随仓库分发。论文保留已排版的研究插图。演示视频通过 [GitHub Release](https://github.com/Chen-Shanpu/opend4rt-serve-analysis/releases/tag/tossscope-v1.0) 单独提供。

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>OpenD4RT · 乒乓球发球重建</title>
+<style>
+:root {color-scheme:light;--fg:#192c3d;--blue:#245d83;--sub:#586c7a;--rule:#d8e0e6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--fg);font:15px/1.5 "Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(95%,1760px);margin:auto;padding:clamp(18px,3.2vh,44px) 0 14px}
+header,section>div,aside>div,.time,.ctrl,.meta,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:0 0 clamp(12px,2vh,24px);border-bottom:1px solid var(--rule)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,2vw,32px);letter-spacing:.01em;font-weight:600}
+h1 b{color:var(--blue);font-weight:680;letter-spacing:-.025em;margin-right:.55em}
+h2{font-size:18px;font-weight:600}h3{font-size:15px;font-weight:600}
+.meta{color:var(--sub);gap:18px;font-size:14px}
+.details{color:var(--sub);font-size:13px}#id{font-size:20px;color:var(--blue);font-weight:600;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,26%);gap:clamp(18px,2.1vw,38px);margin:20px 0}
+section,aside{display:flex;flex-direction:column;min-width:0}
+aside{border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,36px);gap:10px}
+aside>div:first-child,section>div:first-child{height:34px}
+aside>div:not(:first-child){margin-top:4px}
+button,select{font:inherit;font-size:14px;border:0;cursor:pointer;background:transparent;color:var(--fg);padding:6px 10px;border-radius:5px;display:inline-flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+button:hover,select:hover{background:#edf3f7;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+label{display:flex;align-items:center;gap:5px;color:var(--blue);font-size:13px;cursor:pointer}
+input{accent-color:var(--blue);margin:0;cursor:pointer}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.sep{width:1px;height:16px;background:var(--rule)}
+.ctrl{gap:3px}section .ctrl{color:var(--sub)}
+section .ctrl button{padding:7px}
+#wrap{flex:1;aspect-ratio:2/1;width:100%;min-height:320px;position:relative;margin:10px 0}
+#cloud{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-2px}
+#cloud:active{cursor:grabbing}
+#status{position:absolute;inset:0;display:grid;place-content:center;pointer-events:none;color:var(--blue)}
+aside canvas{width:100%;height:auto;display:block}
+#detail{aspect-ratio:1.83}
+#readout{font-size:13px;color:var(--sub);line-height:1.4}
+.time{border-block:1px solid var(--rule);padding:16px 0;gap:clamp(8px,1.5vw,25px)}
+#play{background:var(--blue);color:white;padding:9px 16px}
+#play:hover{background:#164767}
+#seek{flex:1;min-width:80px;height:20px}
+#step{font-size:15px;width:60px;text-align:center;white-space:nowrap}
+footer{padding-top:14px;color:var(--sub);font-size:13px;flex-wrap:wrap}
+body.wide .layout{display:block}
+body.wide aside{display:none}
+body.wide #wrap{height:max(320px,calc(100svh - 304px));aspect-ratio:auto;flex:none}
+@media(max-width:920px){
+ .layout{grid-template-columns:minmax(0,1fr) 240px;gap:16px}
+ .details{font-size:12px}.meta{font-size:12px;gap:9px}
+ .meta .small{display:none}aside{padding-left:14px}
+ section>div:last-child{flex-wrap:wrap;gap:4px}
+}
+@media(max-width:760px){
+ main{width:93%}h1{font-size:19px}h2{font-size:16px}
+ .layout{display:flex;flex-direction:column;margin:12px 0}
+ #id{font-size:15px}header .meta .small,.tooltext{display:none}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;border:0;border-top:1px solid var(--rule);padding:9px 0 0}
+ aside>div:first-child{grid-area:1/1;height:28px}
+ aside>div:not(:first-child){grid-area:1/2;margin:0}
+ #photo{grid-area:2/1}#detail{grid-area:2/2;align-self:center}#readout{grid-area:3/1/4/3}
+ #wrap{min-height:200px;aspect-ratio:1.76;flex:none}
+ .time{padding:10px 0;gap:4px;position:sticky;bottom:0;background:white}
+ button,select{font-size:13px;padding:6px}#play{padding:8px}
+ #step{font-size:13px;width:47px}.ctrl{gap:0}footer{gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><h1><b>OpenD4RT</b>乒乓球发球重建</h1>
+<div class="meta"><span class="small">同步回放</span><span id="id">原片第 17 帧</span></div></header>
+<div class="layout">
+<section>
+<div><div class="meta"><h2>三维点云</h2><span class="small">512 × 256　每帧 131,072 点</span></div>
+<div class="ctrl">
+<button id="less" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="more" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<span class="sep"></span>
+<button id="reset" title="复位视图"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 6"/></svg>复位</button>
+<button id="expand" title="切换宽屏" aria-label="切换宽屏" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+</div></div>
+<div id="wrap"><canvas id="cloud" aria-label="可旋转的 OpenD4RT 真实点云" tabindex="0"></canvas><div id="status">正在读取点云…</div></div>
+<div class="details"><span>拖动旋转　滚轮缩放　右键平移</span><span>模型单位 · 原片取色</span></div>
+</section>
+<aside>
+<div><h2>同步原片</h2><span class="details">模型输入范围</span></div>
+<canvas id="photo" width="1344" height="672" aria-label="当前帧原片裁剪"></canvas>
+<div><h3>球心局部</h3><label><input id="show" type="checkbox" checked>轨迹</label></div>
+<canvas id="detail" width="732" height="400" aria-label="当前原片的球心局部与二维观测"></canvas>
+<p id="readout"></p>
+</aside>
+</div>
+<div class="time">
+<div class="ctrl">
+<button id="prev" title="上一帧" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7z"/></svg></button>
+<button id="play"><svg viewBox="0 0 24 24"><path id="playicon" d="M6 4v16l14-8z" fill="currentColor"/></svg><span id="playtext">播放</span></button>
+<button id="next" title="下一帧" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7z"/></svg></button></div>
+<input id="seek" type="range" min="0" max="31" step="1" value="14" aria-label="点云帧">
+<span id="step">15 / 32</span>
+<select id="speed" title="播放速度" aria-label="播放速度"><option value="0.125">⅛ 倍速</option><option value="0.25" selected>¼ 倍速</option><option value="0.5">½ 倍速</option><option value="1">原速</option></select>
+</div>
+<footer><span>单机位重建，转动后可见遮挡留下的空隙。深度为模型估计。</span><span>球心取自 14 帧原片，按镜头移动校正，仅标在二维图像上。</span></footer>
+</main>
+<!--INLINE_FRAMES-->
+<script>
+'use strict';
+const meta=__META__;
+const $=id=>document.getElementById(id);
+const cloud=$('cloud'),N=512*256,frames=meta.frames;
+const cache=[],statusEl=$('status'),seek=$('seek');
+let current=null,target=meta.ref,playing=false,clock=0,dirty=false;
+let yaw,pitch,scale,tx,ty;
+function reset(){yaw=-.032;pitch=.011;scale=1;tx=ty=0;refresh()}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function decode(i){
+ if(cache[i])return cache[i];
+ return cache[i]=(async()=>{
+  const item=JSON.parse($('f'+i).textContent);
+  const pic=new Image();pic.src='data:image/webp;base64,'+item.im;
+  const decoded=pic.decode();
+  const packed=atob(item.z),a=new Uint8Array(packed.length);
+  for(let i=0;i<a.length;i++)a[i]=packed.charCodeAt(i);
+  const inflater=new DecompressionStream('deflate');
+  const bytes=new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(inflater)).arrayBuffer());
+  const L=N*3;
+  if(bytes.length!==L*4)throw Error('数据不完整');
+  const u=new Uint32Array(L);
+  for(let k=0;k<L;k++){
+   let d=bytes[k]|(bytes[k+L]<<8)|(bytes[k+2*L]<<16)|(bytes[k+3*L]<<24);
+   u[k]=(k%1536)<3?d:u[k-3]+d;
+  }
+  const pos=new Float32Array(u.buffer);
+  await decoded;
+  const c=document.createElement('canvas');
+  c.width=pic.width;c.height=pic.height;
+  const ctx=c.getContext('2d');ctx.drawImage(pic,0,0);
+  const pixels=ctx.getImageData(0,0,c.width,c.height).data;
+  const colors=new Uint8Array(3*N);
+  for(let row=0,k=0;row<256;row++){
+   const y=(row+.5)*c.height/256-.5,iy=Math.floor(y),dy=y-iy;
+   for(let col=0;col<512;col++){
+    const x=(col*255/511+.5)*c.width/256-.5,ix=Math.floor(x),dx=x-ix;
+    const m=4*(iy*c.width+ix),n=m+c.width*4;
+    for(let j=0;j<3;j++)
+     colors[k++]=Math.round((1-dy)*((1-dx)*pixels[m+j]+dx*pixels[m+4+j])+dy*((1-dx)*pixels[n+j]+dx*pixels[n+4+j]));
+   }
+  }
+  return {i,pos,colors,pic};
+ })();
+}
+async function show(i){
+ target=i;
+ try{
+  const v=await decode(i);
+  if(i!==target)return;
+  current=v;statusEl.textContent='';
+  seek.value=String(i);$('step').textContent=(i+1)+' / '+frames.length;
+  $('id').textContent='原片第 '+frames[i].id+' 帧';
+  seek.setAttribute('aria-valuetext','原片第 '+frames[i].id+' 帧');
+  photos();refresh();
+ }catch(e){stop();statusEl.textContent='读取失败，请使用新版 Chrome 或 Edge 打开此文件。';console.error(e)}
+}
+function photos(){
+ if(!current)return;
+ const f=frames[current.i],p=f.track,focus=f.selected;
+ const a=$('photo').getContext('2d'),b=$('detail').getContext('2d');
+ const cx=p.reduce((q,v)=>q+v[0],0)/p.length,cy=p.reduce((q,v)=>q+v[1],0)/p.length+7;
+ const w=183,h=100,x0=cx-w/2,y0=cy-h/2;
+ a.setTransform(2,0,0,2,0,0);a.drawImage(current.pic,0,0);
+ a.strokeStyle='rgba(0,23,49,.72)';a.lineWidth=4;a.strokeRect(x0,y0,w,h);
+ a.strokeStyle='#fff';a.lineWidth=2;a.strokeRect(x0,y0,w,h);
+ b.setTransform(4,0,0,4,-x0*4,-y0*4);b.drawImage(current.pic,0,0);
+ $('readout').textContent=f.uv?'原片球心　('+f.uv.map(x=>x.toFixed(1)).join(', ')+') px':'本帧无球心观测';
+ if(!$('show').checked)return;
+ b.lineJoin='round';b.lineCap='round';
+ const ink='rgba(8,32,55,.94)';
+ function ring(x,y,r){
+  b.beginPath();b.arc(x,y,r,0,Math.PI*2);
+  b.strokeStyle=ink;b.lineWidth=2.1;b.stroke();
+  b.strokeStyle='#fff';b.lineWidth=1;b.stroke();
+ }
+ for(let j=0;j<p.length;j++){
+  if(j===focus)continue;
+  b.beginPath();b.arc(p[j][0],p[j][1],1.15,0,Math.PI*2);
+  b.fillStyle='#fff';b.fill();b.strokeStyle=ink;b.lineWidth=.53;b.stroke();
+ }
+ if(focus>=0)ring(p[focus][0],p[focus][1],5.5);
+}
+
+function refresh(){
+ if(dirty)return;
+ dirty=true;requestAnimationFrame(()=>{dirty=false;if(current)draw()});
+}
+const view=cloud.getContext('2d',{alpha:false});
+let raster,depth,rgba;
+function draw(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ const w=Math.max(1,Math.round(cloud.clientWidth*dpr)),h=Math.max(1,Math.round(cloud.clientHeight*dpr));
+ if(!raster||cloud.width!==w||cloud.height!==h){
+  cloud.width=w;cloud.height=h;
+  raster=view.createImageData(w,h);depth=new Float32Array(w*h);rgba=new Uint32Array(raster.data.buffer);
+ }
+ depth.fill(Infinity);rgba.fill(0xffffffff);
+ const {pos:P,colors:C}=current;
+ const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ const cx=w*(.5+tx),yc=h*(.5+ty),k=Math.min(w,2*h)*1.46*scale;
+ for(let j=0;j<P.length;j+=3){
+  const x=P[j],y=P[j+1],z=P[j+2]-4.94;
+  const d=cy*z-sy*x,Z=d*cp+y*sp+4.94;
+  if(Z<=.12)continue;
+  const iz=k/Z,u=cx+iz*(cy*x+sy*z),v=yc+iz*(cp*y-sp*d);
+  const r=Math.min(12*dpr,Math.max(1.40,.007*iz));
+  const x0=Math.max(0,Math.ceil(u-r)),x1=Math.min(w-1,Math.floor(u+r));
+  const y0=Math.max(0,Math.ceil(v-r)),y1=Math.min(h-1,Math.floor(v+r));
+  const color=0xff000000|(C[j+2]<<16)|(C[j+1]<<8)|C[j];
+  for(let py=y0;py<=y1;py++){
+   const sq=r*r-(py-v)*(py-v);
+   for(let px=x0,o=py*w+px;px<=x1;px++,o++){
+    if(depth[o]>Z&&(px-u)*(px-u)<sq){depth[o]=Z;rgba[o]=color}
+   }
+  }
+ }
+ view.putImageData(raster,0,0);
+}
+const active=new Map();
+function centroid(){
+ const [a,b]=active.values();
+ if(!b)return [a.x,a.y,0];
+ return [(a.x+b.x)/2,(a.y+b.y)/2,Math.hypot(a.x-b.x,a.y-b.y)];
+}
+function zoom(f){scale=clamp(scale*f,.45,5);refresh()}
+cloud.oncontextmenu=e=>e.preventDefault();
+cloud.onpointerdown=e=>{
+ cloud.setPointerCapture(e.pointerId);
+ active.set(e.pointerId,{x:e.clientX,y:e.clientY});
+};
+cloud.onpointermove=e=>{
+ if(!active.has(e.pointerId))return;
+ const p=centroid();
+ active.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const q=centroid(),dx=q[0]-p[0],dy=q[1]-p[1];
+ if(p[2]&&q[2])zoom(q[2]/p[2]);
+ if(active.size>1||e.shiftKey||e.buttons&2){
+  tx=clamp(tx+dx/cloud.clientWidth,-1.5,1.5);
+  ty=clamp(ty+dy/cloud.clientHeight,-1.5,1.5);
+ }else{
+  yaw+=dx*2.8/cloud.clientWidth;
+  pitch=clamp(pitch-dy*2.1/cloud.clientHeight,-1.48,1.48);
+ }
+ refresh();
+};
+cloud.onlostpointercapture=cloud.onpointercancel=cloud.onpointerup=e=>active.delete(e.pointerId);
+cloud.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(-e.deltaY*.0013,-.36,.36)))};
+cloud.ondblclick=reset;
+$('reset').onclick=reset;
+$('more').onclick=()=>zoom(1.23);$('less').onclick=()=>zoom(1/1.23);
+$('expand').onclick=()=>{$('expand').setAttribute('aria-pressed',document.body.classList.toggle('wide'));refresh()};
+$('show').onchange=photos;
+new ResizeObserver(refresh).observe(cloud);
+function stop(){
+ playing=false;clearTimeout(clock);
+ $('playtext').textContent='播放';$('playicon').setAttribute('d','M6 4v16l14-8z');
+}
+function nextDelay(){
+ const i=target;
+ const delta=i+1<frames.length?frames[i+1].id-frames[i].id:1;
+ clearTimeout(clock);
+ clock=setTimeout(async()=>{
+  if(!playing)return;
+  await show((i+1)%frames.length);
+  if(playing)nextDelay();
+ },delta*1000/30/Number($('speed').value));
+}
+function toggle(){
+ if(playing){stop();return}
+ playing=true;
+ $('playtext').textContent='暂停';$('playicon').setAttribute('d','M6 4h4v16H6zM14 4h4v16h-4z');
+ nextDelay();
+}
+function seekTo(i){stop();show(clamp(i,0,frames.length-1))}
+$('prev').onclick=()=>seekTo(target-1);$('next').onclick=()=>seekTo(target+1);
+$('play').onclick=toggle;
+$('speed').onchange=()=>{if(playing)nextDelay()};
+seek.oninput=()=>seekTo(+seek.value);
+window.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.key==='ArrowLeft'){e.preventDefault();seekTo(target-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();seekTo(target+1)}
+ if(e.key==='Home'){e.preventDefault();seekTo(0)}
+ if(e.key==='End'){e.preventDefault();seekTo(frames.length-1)}
+ if(e.key===' '&&!['INPUT','BUTTON'].includes(e.target.tagName)){e.preventDefault();toggle()}
+ if(e.key==='Escape'&&document.body.classList.contains('wide'))$('expand').click();
+};
+reset();
+show(meta.ref).then(async()=>{
+ if(!current)return;
+ for(let r=1;r<frames.length;r++){
+  for(const i of [meta.ref+r,meta.ref-r])if(i>=0&&i<frames.length)await decode(i);
+ }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "variant": "OpenD4RT_48CLIP_9Mix_NoCropAUG",
+  "commit": "973eb25f6197085ed50ff30e4a49292c2e7370ef",
+  "released_archive_sha256": "65936f72eb902f9a3629e25b2888e8cc2ebf87a89bee7103fe94313fb53dd179",
+  "verified_full_archive": false,
+  "torch": "2.6.0+cu124",
+  "precision": "FP32",
+  "device": "NVIDIA A100-PCIE-40GB",
+  "peak_torch_bytes": 5614940160,
+  "queries": {
+    "ball": 3456,
+    "hand": 60,
+    "table": 4608,
+    "scene": 262144
+  },
+  "seconds": 17.924062605947256,
+  "source_hash": "681d9e8d8deee9e5cb85555d5039c02babdea5cda846e42c5480be19aae1acf8",
+  "result_hash": "16acdaecf235a6c2589e38a9b9816747de3de0330514c15921a256ff8fdfc795",
+  "reference": 90
+}

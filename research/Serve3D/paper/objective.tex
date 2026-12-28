@@ -1,0 +1,76 @@
+\clearpage
+\subsection{名义起点与三维弹道拟合}
+\term{掌球分离检测}
+以首个独立球心曝光为第 0 步，重复曝光合并为同一动作步。记 $P_i=I-\vct r_i\vct r_i^\top$（$\vct r_i$ 为单位视线）。因接触期球手深度常共偏，将球与掌缘差向量 $\vct d_i$ 投至视线正交面竖直向，在动作步 $k_i$ 上拟合折点
+\begin{equation}
+g_i=\vct d_i^\top\frac{P_i\vct e_z}{\norm{P_i\vct e_z}}
+   \simeq a+b[k_i-\tau]_+ ,
+\end{equation}
+其中 $[x]_+=\max(0,x)$。上升斜率为正、拟合均方根低于 12 mm 且去末帧后折点漂移不足一步时，核验两段低残差区间是否相交；否则回退至接触区间中点。令 $w$ 为接触跨度，可行起点区间为 $I=[\tau-w/2,\min(0,\tau+w/2)]$。
+
+折点与中点各用一个跨比赛共享偏移 $\delta\in[-0.5,0.5]$，按初始像素均方根 $E$ 衰减得名义起点
+\begin{equation}\label{eq:shift}
+\tau_0=\operatorname{proj}_{I}\!\left(\tau+
+ \frac{0.30\,\delta}{\max(0.30,E)}\right).
+\end{equation}
+$\delta$ 由训练比赛等权角度均方误差确定。帧时刻为 $t_i=(k_i-\tau_0)/h$，$h$ 为每秒动作步数。
+
+\term{各向异性三维拟合}
+以 $\vct p,\vct v$ 表示世界坐标下的位置与速度。取 $g=9.80665$ m/s$^2$、$c_d=0.13$ m$^{-1}$，动力学为
+\begin{equation}\label{eq:ode}
+\dot{\vct p}=\vct v,\qquad
+\dot{\vct v}=-g\vct e_z-c_d\norm{\vct v}\vct v .
+\end{equation}
+记 $\vct e_i=\vct p(t_i)-\vct m_i$，公共距离偏置为 $\beta$，发球端 $y_s=\pm1.52$ m。联合优化初态、$h$ 与 $\beta$：
+\begin{equation}\label{eq:cost}
+\begin{aligned}
+\mathcal L={}&\sum_i\frac{\norm{P_i\vct e_i}^2}{\sigma_{\perp i}^2}
+ +\left(\frac{p_y(0)-y_s}{0.18}\right)^2
+ +\left(\frac{v_y(0)}{0.45}\right)^2\\
+ &+\frac{1}{N}\sum_i\log\left(1+
+ \frac{(\vct r_i^\top\vct e_i-\beta)^2}{\sigma_{ri}^2}\right).
+\end{aligned}
+\end{equation}
+横向尺度 $\sigma_{\perp i}$ 由 $0.30$ px 换算；径向尺度融合深度离散度、台面抖动与尺度偏差，按轨迹取均值以防跨帧重复计权。用 24 点 Gauss--Legendre 积分，解 $v_z(t_\ast)=0$ 得最高点。
+
+\term{固定参考时刻}
+改变离手时刻会同步改变起点处的位置与速度。若在每个候选起点处重复施加相同的初速度先验，比较的优化目标便不再一致。为此，我们将\Eq{eq:cost}的两项先验严格锚定在名义时刻 $\tau_0$；当候选起点晚于 $\tau_0$ 时，参考状态由弹道反向积分得到。这样一来，先验始终约束同一物理状态，而离手证据仅决定被截取的飞行弧段。
+
+\newcol
+\subsection{弹道重定时与唯一临界点}
+对任一拟合曲线，将起算时刻移至 $s\in(I-\tau_0)/h$，以 $(\vct p(s),\vct v(s))$ 为新初值并将观测时刻改为 $t_i-s$。因\Eq{eq:ode}自治，解的唯一性保证各曝光三维位置不变。定义弦角
+\begin{equation}\label{eq:chord}
+\begin{aligned}
+D(s)&=\norm{\vct p_{xy}(t_\ast)-\vct p_{xy}(s)},\\
+H(s)&=p_z(t_\ast)-p_z(s),\quad
+\theta(s)=\arctan\frac{D(s)}{H(s)} .
+\end{aligned}
+\end{equation}
+
+\term{命题 1}
+在上升段内，若水平速率 $u=\norm{\vct v_{xy}}>0$，则 $\theta(s)$ 随 $s$ 严格递增。
+
+\term{证明}
+阻力反向于速度，水平方向恒定，故 $D(s)=\int_s^{t_\ast}u(t)\,\mathrm dt$。令 $q=v_z/u$，竖直与水平分量共享同一阻力因子，相除求导得
+\begin{equation}
+\dot q=\frac{\dot v_z u-v_z\dot u}{u^2}=-\frac{g}{u}<0 .
+\end{equation}
+$H/D$ 是 $q$ 以 $u$ 为权的区间均值，严格小于起点 $q(s)$。于是
+\begin{equation}\label{eq:monotone}
+\theta'(s)=\frac{D(s)v_z(s)-H(s)u(s)}{D(s)^2+H(s)^2}>0 .
+\end{equation}
+纯竖直抛球弦角恒为零；其余情形两端点即锁定角度极值，且至多存在唯一临界起点使 $\theta=30^\circ$。推论是：新增机位对共同可见弧段的投影恒等，无法消除时间歧义。
+
+\subsection{跨侧反例联合搜索}
+在 $\tau_0$ 处将 $v_y(0)$ 固定为最优值加 $\eta$，重解\Eq{eq:cost}其余七变量得 $\vct p_\eta$。按各自时间尺度投影至相同曝光为 $\vct u_i^\eta$，仅保留
+\begin{equation}\label{eq:distance}
+d_\eta^2=\frac1N\sum_i\norm{\vct u_i^\eta-\vct u_i^0}^2\leq\epsilon^2 .
+\end{equation}
+每条曲线两端点直接给出 $\theta_\eta^-,\theta_\eta^+$。若全体最小值 $\leq 30^\circ$ 且最大值 $>30^\circ$，即输出一对跨侧反例。固定 $\eta=0$ 检验时间歧义，固定 $s=0$ 检验纵深歧义，联合搜索则进一步捕获二者耦合。
+
+\subsection{单次补测的最优选择}
+给定一对判定相反的弹道，传感器 $a$ 的观测均值差为 $\Delta\vct z_a$、协方差为 $\Sigma_a$。独立高斯噪声下，最大化白化距离即最小化判别错误率：
+\begin{equation}\label{eq:sensor}
+a^\ast=\arg\max_a\ \Delta\vct z_a^\top\Sigma_a^{-1}\Delta\vct z_a .
+\end{equation}
+同曲线时间歧义的球心差为零，同起点纵深歧义的时间差为零；混合情形下，\Eq{eq:sensor}在统一噪声尺度上裁决补测方向。
